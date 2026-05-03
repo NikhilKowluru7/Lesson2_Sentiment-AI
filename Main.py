@@ -1,14 +1,17 @@
+import colorama
+from colorama import Fore, Style
 from textblob import TextBlob
-print("Welcome to the setiment spy!")
-user_name = input("What is your name: ").strip()
+colorama.init()
+print(f"{Fore.CYAN}Welcome to the setiment spy!{Style.RESET_ALL}")
+user_name = input(f"{Fore.MAGENTA}What is your name: {Style.RESET_ALL}").strip()
 if not user_name:
     user_name = "Mystery"
 conversation_his = []
-print(f"Hello Agent {user_name}!")
+print(f"{Fore.CYAN}Hello Agent {user_name}!")
 print("Write a sentense and I will tell you what you are feeling!")
-print("Keys: reset, history, exit")
+print(f"Keys: {Fore.YELLOW}reset, history{Fore.YELLOW}, exit{Fore.YELLOW}")
 while True:
-    Sentence = input(f">> ").lower().strip()
+    Sentence = input(f">> {Fore.WHITE}").lower().strip()
     if not Sentence:
        print("Please enter a sentence or a key!")
        continue
@@ -31,7 +34,7 @@ while True:
                     emoji = "☹️"
                 else:
                     emoji = "😑"
-                print(f"{id} {emoji} {Sentence} Polarity = {polarity:.2f} {sentimenttype} Sentiment detected")
+            print(f"{id} {emoji} {Sentence} Polarity = {polarity:.2f} {sentimenttype} Sentiment detected")
             continue
     else:
         polarity = TextBlob(Sentence).sentiment.polarity
